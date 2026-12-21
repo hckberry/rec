@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "gamerecorder",
+  "version": "${version}",
+  "name": "Game Recorder",
+  "description": "Records the game framebuffer (HUD, inventory, cursor) to AVI with /record on|off.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.gamerecorder.GameRecorderClient"] },
+  "mixins": ["gamerecorder.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "minecraft": "~1.21",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

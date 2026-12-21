@@ -1,0 +1,28 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build native hardware encoder (Android arm64)
+        continue-on-error: true
+        run: |
+          NDK="${ANDROID_NDK_LATEST_HOME:-$(ls -d $ANDROID_HOME/ndk/* | tail -1)}"
+          CC="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
+          mkdir -p src/main/resources/native/arm64-v8a
+          "$CC" -shared -fPIC -O3 -Wl,-z,max-page-size=16384 \
+            -o src/main/resources/native/arm64-v8a/libgamerecorder.so native/gamerecorder.c -lmediandk
+          ls -la src/main/resources/native/arm64-v8a
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.8
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gamerecorder-jar
+          path: build/libs/gamerecorder-*[0-9].jar
