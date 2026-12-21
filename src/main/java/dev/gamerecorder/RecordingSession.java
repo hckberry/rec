@@ -390,7 +390,7 @@ final class RecordingSession {
                 MemoryUtil.memByteBuffer(data, size).get(t);
                 out.write(t, 0, size);
             });
-            if (!STBImageWrite.stbi_write_jpg_to_func(cb, 0L, outW, outH, 3, rgb, cfg.quality))
+            if (STBImageWrite.stbi_write_jpg_to_func(cb, 0L, outW, outH, 3, rgb, cfg.quality) == 0)
                 throw new IllegalStateException("JPEG encode failed");
             return new Encoded(out.toByteArray(), f.slots);
         } finally {
